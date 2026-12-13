@@ -19,6 +19,8 @@ export const fetchNotes = async ({
   search,
   tag,
 }: fetchNotesProps): Promise<FetchNotesResponse> => {
+  const cookieStore = await cookies();
+
   const request = await api.get<FetchNotesResponse>("/notes", {
     params: {
       page: page,
@@ -34,6 +36,8 @@ export const fetchNotes = async ({
 };
 
 export const fetchNoteById = async (noteId: Note["id"]): Promise<Note> => {
+  const cookieStore = await cookies();
+
   const { data } = await api.get<Note>(`/notes/${noteId}`, {
     headers: {
       Cookie: cookieStore.toString(),
