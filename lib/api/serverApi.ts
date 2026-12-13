@@ -2,7 +2,6 @@ import { api } from "./api";
 import type { Note } from "@/types/note";
 import type { User } from "@/types/user";
 import { cookies } from "next/headers";
-const myKey = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 
 interface FetchNotesResponse {
   notes: Note[];
@@ -20,32 +19,26 @@ export const fetchNotes = async ({
   search,
   tag,
 }: fetchNotesProps): Promise<FetchNotesResponse> => {
-  const request = await api.get<FetchNotesResponse>(
-    "https://notehub-public.goit.study/api/notes",
-    {
-      params: {
-        page: page,
-        perPage: 12,
-        search: search,
-        ...(tag && tag !== "all" && { tag }),
-      },
-      headers: {
-        Authorization: `Bearer ${myKey}`,
-      },
+  const request = await api.get<FetchNotesResponse>("/notes", {
+    params: {
+      page: page,
+      perPage: 12,
+      search: search,
+      ...(tag && tag !== "all" && { tag }),
     },
-  );
+    headers: {
+      Cookie: cookieStore.toString(),
+    },
+  });
   return request.data;
 };
 
 export const fetchNoteById = async (noteId: Note["id"]): Promise<Note> => {
-  const { data } = await api.get<Note>(
-    `https://notehub-public.goit.study/api/notes/${noteId}`,
-    {
-      headers: {
-        Authorization: `Bearer ${myKey}`,
-      },
+  const { data } = await api.get<Note>(`/notes/${noteId}`, {
+    headers: {
+      Cookie: cookieStore.toString(),
     },
-  );
+  });
   return data;
 };
 // lib/api/serverApi.ts

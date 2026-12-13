@@ -2,8 +2,6 @@ import type { CreateNoteType, Note } from "@/types/note";
 import { api } from "./api";
 import type { User } from "@/types/user";
 
-const myKey = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
-
 interface FetchNotesResponse {
   notes: Note[];
   totalPages: number;
@@ -27,37 +25,22 @@ export const fetchNotes = async ({
       search: search,
       ...(tag && tag !== "all" && { tag }),
     },
-    headers: {
-      Authorization: `Bearer ${myKey}`,
-    },
   });
   return request.data;
 };
 
 export const createNote = async (payload: CreateNoteType): Promise<Note> => {
-  const { data } = await api.post<Note>("/notes", payload, {
-    headers: {
-      Authorization: `Bearer ${myKey}`,
-    },
-  });
+  const { data } = await api.post<Note>("/notes", payload);
   return data;
 };
 
 export const deleteNote = async (noteId: Note["id"]): Promise<Note> => {
-  const { data } = await api.delete<Note>(`/notes/${noteId}`, {
-    headers: {
-      Authorization: `Bearer ${myKey}`,
-    },
-  });
+  const { data } = await api.delete<Note>(`/notes/${noteId}`);
   return data;
 };
 
 export const fetchNoteById = async (noteId: Note["id"]): Promise<Note> => {
-  const { data } = await api.get<Note>(`/notes/${noteId}`, {
-    headers: {
-      Authorization: `Bearer ${myKey}`,
-    },
-  });
+  const { data } = await api.get<Note>(`/notes/${noteId}`);
   return data;
 };
 interface RegisterRequest {
